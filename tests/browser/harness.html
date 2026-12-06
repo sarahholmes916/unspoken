@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Unspoken dashboard harness (synthetic frames)</title>
+<link rel="stylesheet" href="../../multi-expression/dashboard.css"></head>
+<body>
+<!-- Minimal host styles so the shared classes exist; this is a test page, not the app. -->
+<div id="root"></div><pre id="out">PENDING</pre>
+<script type="module">
+// Drives the REAL dashboard module with SYNTHETIC blendshape frames on a fake clock. No webcam, no MediaPipe.
+const results = [];
+const check = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail).slice(0, 300) });
+const finish = extra => { document.getElementById('out').textContent = JSON.stringify({ done: true, results, ...extra }); };
+try {
+  let fake = 1000; performance.now = () => fake;               // controlled clock (dashboard computes epoch from performance.now)
+  const origin = performance.timeOrigin;
+  const { mountMultiExpression } = await import('../../multi-expression/dashboard.mjs');
+  const { buildGuidedSchedule, segmentAt } = await import('../../multi-expression/guided.mjs');
+  const { rawFor, rng } = await import('../synth.mjs');
+  const { SCHEMA } = await import('../../emotion/schema.mjs');
+  const { blend } = await import('../helpers.mjs');
+
+  const root = document.getElementById('root');
+  const api = mountMultiExpression(root, { legacyBusy: () => false });
+  const originalFrame=api.processFrame;api.processFrame=(raw,t)=>originalFrame(raw?{...Object.fromEntries(SCHEMA.native.map(k=>[k,.02])),...raw}:null,t);
+  const $ = id => root.querySelector('#' + id);
+  const click = id => $(id).click();
+  check('dashboard mounted with guided section', $('g-start') && $('g-compare') && $('multi-active-method') && $('multi-blink-status'));
+  check('guided start disabled before webcam', $('g-start').disabled === true);
+  api.setCameraLive(true);
+  fake += 50; api.processFrame(blend(), origin + fake);
+  check('guided start enabled once live', $('g-start').disabled === false);
+  check('nothing recorded before Start', api.exportData().guided.sessions.length === 0);
+
+  function drive(buttonId, seed, scheduleOptions, opts = {}, mutate = null) {
+    click(buttonId);
+    const startedAt = origin + fake + 3000, schedule = buildGuidedSchedule(scheduleOptions), rand = rng(seed);
+    for (let i = 0; i < 30000; i++) {
+      fake += 30 + Math.floor(rand() * 7);
+      const ts = origin + fake, elapsed = ts - startedAt, seg = segmentAt(schedule, elapsed);
+      let raw = seg ? rawFor(seg, elapsed - seg.start_ms, rand, opts) : blend();
+      if (mutate) raw = mutate(raw, seg, elapsed) ?? raw;
+      api.processFrame(raw, ts);
+      if (elapsed > schedule.total_ms + 300) break;
+    }
+  }
+
+  // 1) Guided calibration end to end
+  drive('g-start', 7, { expressions: ['blink','squint','smile','raised_eyebrows','brow_furrow','mouth_opening','frowning','lip_pressing','eye_widening'] });
+  const afterCal = api.exportData();
+  check('calibration session completed and stored', afterCal.guided.sessions.length === 1 && afterCal.guided.sessions[0].summary.state === 'complete', JSON.stringify(afterCal.guided.sessions[0]?.summary));
+  const frames = afterCal.guided.sessions[0].frames;
+  check('frames carry trial ids, prompted labels, raw features', frames.length > 3000 && frames.every(f => f.trial_id && f.prompted_label && f.raw_blendshapes), frames.length);
+  check('profile created and selectable', afterCal.guided.profiles.length === 1 && $('g-profile').value === afterCal.guided.profiles[0].profile_id);
+  const rows = [...$('g-compare').querySelectorAll('tr')].map(r => r.textContent);
+  check('comparison table lists 5 expressions with thresholds', rows.length === 5 && rows.every(r => /\d\.\d{3}.*\d\.\d{3}.*\d\.\d{3}/.test(r)), rows.join(' | '));
+  check('every expression Complete', rows.every(r => /Complete/.test(r)), rows.join(' | '));
+  check('blink status shown separately', /Complete/.test($('g-blink-status').textContent), $('g-blink-status').textContent);
+  check('no live reaction events during guided session', afterCal.events.length === 0, afterCal.events.length);
+
+  // 2) Method switching and active-method banner
+  const mode = $('multi-mode');
+  for (const [value, text] of [['fixed', 'FIXED'], ['personalized', 'NEUTRAL-ONLY'], ['trial', 'TRIAL-BASED']]) {
+    mode.value = value; mode.dispatchEvent(new Event('change'));
+    check(`banner shows ${value}`, $('multi-active-method').textContent.includes(text), $('multi-active-method').textContent);
+  }
+
+  // 3) Live detection in trial mode: a smile frame is detected, blink + squint-like signal produces no squint event
+  // Canvas stand-in exercises actual snapshot encoding without camera access.
+  const camera = document.createElement('canvas'); camera.id = 'video'; camera.width = 640; camera.height = 480;
+  camera.readyState = 2; camera.videoWidth = 640; camera.videoHeight = 480;
+  camera.getContext('2d').fillRect(0, 0, 640, 480); document.body.append(camera);
+  const smile = { ...blend(), mouthSmileLeft: 0.6, mouthSmileRight: 0.6, cheekSquintLeft: 0.6, cheekSquintRight: 0.6 };
+  for (let i = 0; i < 6; i++) { fake += 33; api.processFrame(smile, origin + fake); }
+  fake += 700; api.processFrame(blend(), origin + fake);   // >maxGap resets tracking
+  const ev1 = api.exportData().events;
+  check('live smile event produced in trial mode', ev1.some(e => e.expression === 'smile' && e.calibration_method === 'trial_based' && e.reaction_eligible === true), JSON.stringify(ev1.map(e => e.expression)));
+  check('threshold mode follows part 8 heading', [...root.querySelectorAll('h2')].find(h => h.textContent.startsWith('08')).compareDocumentPosition(mode) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const photo = $('multi-events').querySelector('img');
+  check('event has encoded photo thumbnail', photo?.src.startsWith('data:image/jpeg'));
+  photo?.closest('button').click();
+  check('photo opens selected event review', !$('multi-feedback').hidden && !$('multi-review-photo').hidden && $('multi-review-photo').src === photo?.src);
+  $('multi-note').value = 'Concentrating on the task'; $('multi-note').dispatchEvent(new Event('input'));
+  root.querySelector('[data-feedback="yes"]').click();
+  const reviewed = api.exportData().events.find(e => e.id === $('multi-feedback-event').value);
+  check('Yes review and note attached to selected event', reviewed.expression_feedback.correct === true && reviewed.expression_feedback.note === 'Concentrating on the task');
+  check('JSON exports exclude photos', !JSON.stringify(api.exportData()).includes('data:image'));
+  root.querySelector('[data-feedback="no"]').click();
+  const rejected = api.exportData().events.find(e => e.id === $('multi-feedback-event').value);
+  check('No updates expression review without confirming an emotion', rejected.expression_feedback.correct === false && !rejected.user_feedback && $('multi-feedback-status').textContent.includes('incorrect'));
+  const { toCSV } = await import('../../multi-expression/experiments.mjs');
+  check('event CSV excludes photos', !toCSV(api.exportData().events).includes('data:image'));
+  camera.remove();
+  const before = api.exportData().events.length, blinksBefore = api.exportData().blink_events.length;
+  const blinkSquint = { ...blend(), eyeBlinkLeft: 0.85, eyeBlinkRight: 0.85, eyeSquintLeft: 0.6, eyeSquintRight: 0.6 };
+  for (let i = 0; i < 5; i++) { fake += 33; api.processFrame(blinkSquint, origin + fake); }
+  for (let i = 0; i < 6; i++) { fake += 33; api.processFrame(blend(), origin + fake); }
+  const after = api.exportData();
+  check('blink logged but no squint event or reaction', after.blink_events.length === blinksBefore + 1 && after.events.length === before && after.blink_events.at(-1).reaction_eligible === false, `${after.blink_events.length} blinks, ${after.events.length} events`);
+  check('blink status line updates', /blinks logged: [1-9]/.test($('multi-blink-status').textContent), $('multi-blink-status').textContent);
+  fake += 700; api.processFrame(null, origin + fake);
+  check('missing face is uncertain, never neutral', /Uncertain/.test($('multi-detected').textContent) && $('multi-card-neutral').dataset.status === 'uncertain', $('multi-detected').textContent);
+
+  // 4) Pause / resume / cancel / restart
+  click('g-start');
+  check('second session started from explicit click', api.exportData().guided.sessions.length === 2);
+  for (let i = 0; i < 200; i++) { fake += 33; api.processFrame(blend(), origin + fake); }
+  click('g-pause'); check('pause shown', $('g-pause').textContent === 'Resume' && /Paused/.test($('g-cue').textContent), $('g-cue').textContent);
+  const n = api.exportData().guided.sessions[1].frames.length;
+  for (let i = 0; i < 20; i++) { fake += 33; api.processFrame(blend(), origin + fake); }
+  check('nothing recorded while paused', api.exportData().guided.sessions[1].frames.length === n);
+  click('g-pause'); check('resume works', $('g-pause').textContent === 'Pause');
+  for (let i = 0; i < 40; i++) { fake += 33; api.processFrame(blend(), origin + fake); }
+  click('g-restart'); const s = api.exportData().guided.sessions;
+  check('restart cancels old and starts new session', s.length === 3 && s[1].summary.state === 'cancelled' && s[1].summary.cancel_reason === 'restarted' && s[2].summary.state === 'running', JSON.stringify(s.map(x => x.summary.state)));
+  click('g-cancel');
+  check('cancel creates no profile', api.exportData().guided.profiles.length === 1 && $('g-start').disabled === false, $('g-status').textContent);
+
+  // 5) Independent test with the active profile
+  drive('g-test', 8, { neutralMs: 5000 });
+  const ex = api.exportData();
+  check('test result stored and independent', ex.guided.test_results.length === 1 && ex.guided.test_results[0].independent_test === true, JSON.stringify(ex.guided.test_results[0]?.evaluation_kind));
+  const resText = $('g-test-results').textContent;
+  check('results show method comparison, confusion, blink-vs-squint', /Fixed thresholds/.test(resText) && /Neutral-only calibration/.test(resText) && /Trial-based calibration/.test(resText) && /Blink versus squint/.test(resText) && /Expression confusion/.test(resText), resText.slice(0, 200));
+  check('exports available', $('g-export-test').disabled === false && $('g-export-profile').disabled === false);
+
+  // 6) Recalibrate one expression -> new derived profile, parent untouched
+  const parentId = $('g-profile').value;
+  $('g-recal-expr').value = 'smile';
+  drive('g-recal', 9, { neutralMs: 0, expressions: ['smile'] });
+  const ex2 = api.exportData(), ids = ex2.guided.profiles.map(p => p.profile_id);
+  check('recalibration saved as new derived profile', ids.length === 2 && ex2.guided.profiles[1].parent_profile_id === parentId && ids[0] === parentId, JSON.stringify(ids));
+  check('JSON export is serializable', JSON.stringify(ex2).length > 1000);
+
+  // 7) Clear active profile keeps saved profiles
+  click('multi-clear-cal');
+  check('clearing deactivates but keeps saved profiles', api.exportData().guided.profiles.length === 2);
+  // LLM UI uses the real transport parser with a deterministic streamed local API stand-in.
+  const originalFetch = window.fetch;
+  window.fetch = async url => String(url).endsWith('/api/tags') ? new Response(JSON.stringify({models:[{name:'qwen3:8b'}]})) :
+    new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(JSON.stringify({message:{thinking:'Synthetic reasoning',content:'Synthetic answer'},done:true})+'\n')); c.close(); } }));
+  const cameraSection = document.createElement('section'), cameraDiv = document.createElement('div'); cameraDiv.id='camera'; cameraSection.append(cameraDiv); document.body.append(cameraSection);
+  const chatRoot = document.createElement('section'); document.body.append(chatRoot);
+  const { mountLLM } = await import('../../llm/ui.mjs');
+  const chat = mountLLM(chatRoot, api);
+  await new Promise(resolve => setTimeout(resolve, 50));
+  check('LLM detects installed model', chatRoot.querySelector('#llm-model').value === 'qwen3:8b');
+  api.setCameraLive(false);
+  await chat.controller.send('Test question','qwen3:8b');
+  check('LLM chat renders without camera', chatRoot.querySelector('.llm-output > pre').textContent === 'Synthetic answer');
+  check('thinking is separate from answer', chatRoot.querySelector('.llm-thinking pre').textContent === 'Synthetic reasoning');
+  chat.show(true); check('LLM reuses existing camera panel', chatRoot.querySelector('#camera') === cameraDiv);
+  chat.show(false); check('camera returns to original interface', !chatRoot.contains(cameraDiv));
+  const q=id=>chatRoot.querySelector(`#${id}`);
+  check('manual emotion panel and optional detail controls mounted', Boolean(q('emotion-buttons') && q('feedback-peak')));
+  check('automatic adaptation timing is enabled by default without mid/post selector',chat.controller.settings.mode==='auto' && q('llm-mode').value==='auto' && !q('llm-mode').querySelector('[value=mid]') && !q('llm-mode').querySelector('[value=post]'));
+  chat.controller.settings.mode='none';
+  q('emotion-buttons').querySelector('button').click();
+  check('manual emotion without camera stored without invented movement', api.adaptive.feedback.at(-1).confirmed && api.adaptive.feedback.at(-1).segment===null);
+  chat.controller.settings.mode='none';
+  chat.controller.observe({id:'confirmation-test',expression:'brow_furrow',timestamp:Date.now(),detection_start_time:Date.now(),duration_ms:500,confidence:{margin:.2},tracking_quality:'usable'});
+  // Use a fresh timestamp after the completed generation so the old-event guard permits the prompt.
+  check('emotion question is visible before adaptation', !q('llm-offer').hidden && q('llm-offer-text').textContent.includes('confused'));
+  q('llm-reject').click();
+  check('No records rejected emotion without a second generation', api.adaptive.feedback.at(-1).confirmed===false && chat.controller.turn.generations.length===1);
+  q('recal-review').click();
+  check('insufficient evidence offers guided recalibration', !q('recal-panel').hidden && q('recal-apply').disabled && Boolean(q('recal-guided')));
+  q('recal-keep').click();check('keep current records rejection', api.adaptive.audit.at(-1).type==='declined');
+  check('adaptive mode available without removing trial mode', document.getElementById('multi-mode').querySelector('[value="adaptive"]') && document.getElementById('multi-mode').querySelector('[value="trial"]'));
+  const activeProfile=api.exportData().guided.profiles[0];api.adaptive.attach(activeProfile);
+  // Deterministic training fixtures, not measured webcam evidence.
+  api.adaptive.thresholds.brow_furrow=.2;
+  const training=(positive,score,id)=>({event_id:id,source:'feedback',expression:'brow_furrow',positive,weight:1,frames:Array.from({length:8},(_,i)=>({timestamp:1000+i*100,valid:true,raw:blend({browDownLeft:score,browDownRight:score}),blink:{suppressed:false}}))});
+  api.adaptive.samples=[training(false,.22,'a'),training(false,.22,'b'),training(false,.22,'c'),{...training(true,.5,'original'),source:'original'}];
+  q('recal-review').click();
+  check('review computes a bounded threshold increase from false-positive segments', !q('recal-apply').disabled && api.adaptive.proposals[0]?.proposed>.2 && api.adaptive.proposals[0]?.proposed<=.24);
+  q('recal-apply').click();
+  check('apply advances version without changing LLM answer', api.adaptive.version===1 && chat.controller.turn.generations.length===1);
+  q('recal-revert').click();check('revert creates an auditable version', api.adaptive.version===2);
+  check('export contains feedback and calibration history without images', api.exportData().adaptive.feedback.length>=2 && !JSON.stringify(api.exportData().adaptive).includes('data:image'));
+  check('feedback pacing defaults to unrestricted', !q('llm-feedback-aware').checked && chat.controller.settings.displayWordsPerSecond===0);
+  q('llm-feedback-aware').click();q('llm-display-rate').value='1';q('llm-display-rate').dispatchEvent(new Event('change'));
+  chat.controller.settings.mode='mid';chat.controller.settings.cooldownMs=0;
+  await chat.controller.send('Paced synthetic question','qwen3:8b');
+  check('backend completes while display remains buffered', chat.controller.turn.generations[0].backend_status==='complete' && chat.controller.turn.generations[0].display_status==='streaming' && !chat.controller.busy);
+  chat.controller.observe({id:'late-confirmation-browser',expression:'brow_furrow',timestamp:Date.now(),detection_start_time:Date.now(),duration_ms:500,confidence:{margin:.2},tracking_quality:'usable',source:'simulation'});
+  check('late confirmation stays visible after backend completion', !q('llm-offer').hidden);
+  q('llm-accept').click();check('emotion Yes asks separately before reprompting',chat.controller.pending?.stage==='revision' && chat.controller.turn.generations.length===1);q('llm-accept').click();await new Promise(r=>setTimeout(r,50));
+  check('late Yes revises without claiming backend cancellation', chat.controller.turn.generations.length===2 && chat.controller.turn.last_adaptation.kind==='post_response_revision' && chat.controller.turn.last_adaptation.backend_cancel_requested===false);
+  check('original complete response is preserved',chat.controller.turn.generations[0].content==='Synthetic answer');
+  check('timing UI distinguishes backend and display',q('llm-timing').textContent.includes('backend_duration_ms') && q('llm-timing').textContent.includes('confirmation_to_first_adapted_token_ms'));
+  chat.controller.stopDisplay();chat.controller.settings.mode='none';
+  const {mountOpenFace}=await import('../../llm/openface-ui.mjs');let releaseOpenFace,ofTurn=1;const ofResults=[];
+  const ofHost=document.createElement('div');document.body.append(ofHost);
+  const of=mountOpenFace(ofHost,{getLive:()=>({}),getTurn:()=>ofTurn,onResult:r=>ofResults.push(r),video:()=>null,client:{health:{ready:true},checkHealth:async()=>{},analyze:()=>new Promise(r=>releaseOpenFace=r)}});
+  of.setActive(true);of.triggerEvent({id:'slow-of',turn_id:1,expression:'smile',detection_start_time:Date.now()});
+  of.attachNN('slow-of',{emotion:'Pleased',confidence:.95,latency_ms:1,model_id:'synthetic'},'test');
+  check('OpenFace remains asynchronous while confident NN is available',typeof releaseOpenFace==='function' && of.records.length===0);
+  ofTurn=2;releaseOpenFace({ok:true,results:[{emotion:'Happy',emotion_scores:{Happy:1},action_units:{}}],total_latency_ms:123,round_trip_ms:150});await new Promise(r=>setTimeout(r,0));
+  check('late OpenFace result keeps original event and turn',ofResults[0]?.event_id==='slow-of' && ofResults[0]?.turn_id===1 && ofResults[0]?.stale_turn===true && ofResults[0]?.nn_emotion==='Pleased');
+  of.setActive(false);
+  window.fetch = originalFetch;
+  const {featureNames}=await import('../../emotion/inference.mjs');
+  const classifier={format:'unspoken.emotion_model',schema_version:1,model_id:'SYNTHETIC-browser-fixture',synthetic:true,representation:'engineered',architecture:[30,16,8,5],classes:SCHEMA.classes,feature_config:SCHEMA.features,normalization:{feature_names:featureNames('engineered'),mean:Array(30).fill(0),scale:Array(30).fill(1)},policy:{threshold:.4,margin:.1},layers:[30,16,8].map((n,i)=>({weights:Array.from({length:[16,8,5][i]},()=>Array(n).fill(0)),biases:Array([16,8,5][i]).fill(0),activation:i<2?'relu':'linear'}))};
+  const upload=new DataTransfer();upload.items.add(new File([JSON.stringify(classifier)],'synthetic-model.json',{type:'application/json'}));q('llm-model-file').files=upload.files;await q('llm-model-file').onchange();
+  check('trained model import enables learned inference and labels synthetic artifact', !q('llm-inference').querySelector('[value=learned]').disabled&&q('llm-classifier-status').textContent.includes('SYNTHETIC'),q('llm-classifier-status').textContent);
+  q('llm-inference').value='learned';q('llm-inference').dispatchEvent(new Event('change'));check('inference selector preserves calibration and controller mode',chat.controller.settings.inference==='learned'&&chat.controller.settings.mode==='none');
+  check('selector offers rule-based plus engineered, native and combined neural classifiers',JSON.stringify([...q('llm-inference').options].map(o=>o.value))===JSON.stringify(['rule','nn_engineered','nn_native','nn_combined','learned','openface','hybrid'])&&!q('llm-inference').querySelector('[value=rule]').disabled&&!!q('llm-prediction'));
+  q('llm-inference').value='rule';q('llm-inference').dispatchEvent(new Event('change'));check('switching back to rule-based keeps controller settings and shows classifier status',chat.controller.settings.inference==='rule'&&q('llm-prediction').textContent.startsWith('Emotion inference: Rule-based'));
+  const collectionRoot=document.createElement('section');document.body.append(collectionRoot);
+  const {mountCollection}=await import('../../emotion/ui.mjs');
+  const collectionUI=mountCollection(collectionRoot,api),cq=id=>collectionRoot.querySelector(`#${id}`);
+  $('g-profile').value=api.exportData().guided.profiles[0].profile_id;$('g-profile').dispatchEvent(new Event('change'));
+  api.setCameraLive(true);await new Promise(r=>setTimeout(r,150));cq('ec-start').click();
+  check('collection starts only with complete original calibrated signals', collectionUI.getSession()?.busy, cq('ec-status').textContent);
+  for(let i=0;i<102;i++){fake+=50;api.processFrame(blend(),origin+fake);}
+  cq('ec-pause').click();
+  check('collection records all 52 native and 5 engineered channels', collectionUI.getSession()?.accepted[0]?.frames.every(f=>Object.keys(f.blendshapes).length===52&&Object.keys(f.expression_scores).length===5));
+  check('collection pause keeps accepted trial and rejects partial attempt', collectionUI.getSession()?.state==='paused'&&collectionUI.getSession()?.accepted.length===1);
+  check('collection exports original calibration recordings', Object.values(collectionUI.getSession().export().calibrations)[0].recordings.length>0);
+  cq('ec-resume').click();cq('ec-stop').click();
+  const sq=id=>collectionRoot.querySelector(`#${id}`);
+  check('supplemental interface defaults to angle 2 with explicit block association',sq('sc-angle').value==='angle2'&&sq('sc-group').textContent.includes('4, 5, 6'));
+  sq('sc-start').click();const scStart=origin+fake;const scSchedule=buildGuidedSchedule({expressions:['frowning','lip_pressing','eye_widening']});
+  for(let t=0;t<scSchedule.total_ms+3100;t+=50){fake+=50;const seg=segmentAt(scSchedule,origin+fake-scStart-3000),raw=blend();if(seg?.phase==='hold'){for(const k of {frowning:['mouthFrownLeft','mouthFrownRight'],lip_pressing:['mouthPressLeft','mouthPressRight'],eye_widening:['eyeWideLeft','eyeWideRight']}[seg.label])raw[k]=.5;}api.processFrame(raw,origin+fake);}
+  check('supplemental guided recording calculates three thresholds',sq('sc-results').children.length===3&&sq('sc-details').textContent.includes('trial_f1'));
+  check('supplemental calibration does not add emotion trials',collectionUI.getSession().accepted.length===1);
+  api.setCameraLive(false);
+  const fullPage = document.createElement('iframe');
+  fullPage.src = '../../Unspoken_Calibration_Experiment.html';
+  const loaded = new Promise(resolve => fullPage.onload = resolve); document.body.append(fullPage); await loaded;
+  for (let i=0; i<50 && !fullPage.contentDocument.querySelector('#llm-form'); i++) await new Promise(resolve => setTimeout(resolve,100));
+  const page = fullPage.contentDocument;
+  check('full application mounts LLM tab', Boolean(page.querySelector('#llm-form')));
+  page.querySelector('#llm-tab').click();
+  check('full page tab switch shows chat and shared camera', !page.querySelector('#llm-panel').hidden && page.querySelector('#llm-camera-slot #video'));
+  page.querySelector('#experiment-tab').click();
+  check('full page returns to calibration with shared camera', !page.querySelector('#experiment-panel').hidden && page.querySelector('#experiment-panel #video'));
+  page.querySelector('#emotion-tab').click();
+  check('third collection tab reuses camera', !page.querySelector('#emotion-panel').hidden && page.querySelector('#ec-camera #video'));
+  page.querySelector('#llm-tab').click();check('collection tab returns camera to chat', Boolean(page.querySelector('#llm-camera-slot #video')));
+  finish({ ok: results.every(r => r.ok) });
+} catch (error) {
+  check('harness threw', false, error.stack || error.message);
+  finish({ ok: false });
+}
+</script></body></html>

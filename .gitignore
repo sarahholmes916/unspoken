@@ -1,0 +1,21 @@
+﻿# Local environments and generated caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+# Private recordings and per-trial feature datasets
+/Unspoken_Data/
+/training/processed*/
+/training/synthetic-test/
+# Local diagnostic logs and document exports
+/*-tests.txt
+/*-test-output.txt
+/*.docx

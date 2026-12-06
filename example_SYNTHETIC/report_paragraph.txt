@@ -1,0 +1,21 @@
+SYNTHETIC PREVIEW — NOT REAL EXPERIMENTAL EVIDENCE
+Project: Unspoken — MediaPipe baseline and first development iteration
+
+Method: Compare mean browDownLeft/browDownRight blendshape score against a fixed
+threshold (0.40). Iteration: same threshold on trailing
+8-frame moving average. Scripted test has 18 seconds of neutral
+expression followed by 8 relax/furrow trials (8x [2 seconds relax,
+3 seconds furrow]). Score frames only after a 0.4-second transition period.
+
+Results (464 valid frames, 396 scored):
+                              Baseline (raw)   Iteration (smoothed)
+Precision:                    94.7%           99.3%
+Recall:                       100.0%          85.0%
+False-positive frames:        9               1
+False-trigger rest episodes:  9               1
+Trials detected (out of 8):   8               8
+Mean cue detection delay:     0.50 s          0.88 s
+
+Caveats: Participant cue timings approximate actual movement timings. Scores
+measure a brow movement, not confusion, engagement, or emotion. This is a
+single-session pilot, not a validation of emotion recognition.

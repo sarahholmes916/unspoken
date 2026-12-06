@@ -1,0 +1,10 @@
+.llm-layout { display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(280px, 1fr); gap:20px; margin-top:20px; }
+#llm-panel textarea { width:100%; font:inherit; padding:12px; border:1px solid #cbd7e1; border-radius:8px; }
+#llm-panel pre, #llm-thresholds { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.5; }
+.llm-turn { border:1px solid #dae3ee; border-radius:12px; padding:16px; margin-bottom:16px; }
+#llm-panel details { margin:16px 0; } #llm-panel summary { cursor:pointer; font-weight:600; }
+#llm-mappings label { display:block; margin:12px 0; } #llm-mappings input { width:100%; }
+#llm-panel aside .panel { padding:12px; } #llm-log { max-height:300px; overflow:auto; }
+[hidden] { display:none !important; } .app-tabs { display:flex; gap:10px; margin-bottom:20px; }
+.app-tabs [aria-selected="true"] { background:#087d76; color:white; }
+@media(max-width:900px) { .llm-layout { grid-template-columns:1fr; } }

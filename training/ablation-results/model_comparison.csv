@@ -1,0 +1,8 @@
+method,parameters,latency_ms_mean,validation_accuracy_mean,validation_accuracy_sd,validation_macro_precision_mean,validation_macro_precision_sd,validation_macro_recall_mean,validation_macro_recall_sd,validation_macro_f1_mean,validation_macro_f1_sd,validation_coverage,test_accuracy_mean,test_accuracy_sd,test_macro_precision_mean,test_macro_precision_sd,test_macro_recall_mean,test_macro_recall_sd,test_macro_f1_mean,test_macro_f1_sd,test_coverage
+nn_engineered,965,0.032010002178139985,0.82,0.04,0.8407,0.0275,0.82,0.04,0.8056,0.053,1.0,0.824,0.0518,0.8506,0.0569,0.824,0.0518,0.8227,0.054,1.0
+lr_engineered,245,0.03928999794879928,0.76,0.0,0.7947,0.0,0.76,0.0,0.7485,0.0,1.0,0.72,0.0,0.7752,0.0,0.72,0.0,0.7118,0.0,1.0
+nn_native,5189,0.03225999971618876,0.964,0.0167,0.9669,0.0158,0.964,0.0167,0.9638,0.0168,1.0,0.932,0.039,0.9438,0.0315,0.932,0.039,0.9325,0.0386,1.0
+lr_native,1565,0.03963999915868044,0.96,0.0,0.9618,0.0,0.96,0.0,0.9599,0.0,1.0,0.8,0.0,0.8319,0.0,0.8,0.0,0.7964,0.0,1.0
+nn_combined,5957,0.03213999734725803,0.916,0.0994,0.899,0.1493,0.916,0.0994,0.9028,0.1298,1.0,0.884,0.0713,0.8799,0.1067,0.884,0.0713,0.8724,0.0958,1.0
+lr_combined,1805,0.0395699986256659,0.96,0.0,0.9618,0.0,0.96,0.0,0.9599,0.0,1.0,0.82,0.0,0.851,0.0,0.82,0.0,0.8154,0.0,1.0
+rule_based,0,0.0015999999999394277,0.26,0.0,0.4,0.0,0.26,0.0,0.3038,0.0,0.26,0.2,0.0,0.3667,0.0,0.2,0.0,0.2583,0.0,0.22

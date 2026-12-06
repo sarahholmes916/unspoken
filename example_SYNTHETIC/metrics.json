@@ -1,0 +1,29 @@
+{
+  "source": "synthetic",
+  "threshold": 0.4,
+  "smoothing_window": 8,
+  "total_frames": 464,
+  "scored_frames": 396,
+  "baseline": {
+    "precision": 0.9467455621301775,
+    "recall": 1.0,
+    "tp": 160,
+    "fp": 9,
+    "fn": 0,
+    "tn": 227,
+    "false_trigger_episodes": 9,
+    "trials_detected": 8,
+    "mean_cue_delay_s": 0.5
+  },
+  "iteration": {
+    "precision": 0.9927007299270073,
+    "recall": 0.85,
+    "tp": 136,
+    "fp": 1,
+    "fn": 24,
+    "tn": 235,
+    "false_trigger_episodes": 1,
+    "trials_detected": 8,
+    "mean_cue_delay_s": 0.875
+  }
+}

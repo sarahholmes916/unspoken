@@ -1,0 +1,101 @@
+{
+  "architecture": "nn_native",
+  "checkpoint": "nn_native_seed22",
+  "seed": 22,
+  "best_epoch": 21,
+  "architecture_criterion": "highest mean validation macro F1 over five seeds; ties favor smaller input",
+  "checkpoint_criterion": "highest validation macro F1 within selected architecture; ties favor first seed",
+  "validation": {
+    "accuracy": 0.96,
+    "macro_precision": 0.9666666666666666,
+    "macro_recall": 0.96,
+    "macro_f1": 0.9607655502392344,
+    "per_class": {
+      "Neutral": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "support": 10
+      },
+      "Confused": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "support": 10
+      },
+      "Pleased": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "Surprised": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "Frustrated": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "support": 10
+      }
+    },
+    "confusion_matrix": [
+      [
+        9,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        10,
+        0
+      ]
+    ],
+    "prediction_coverage": 1.0,
+    "abstention_rate": 0.0
+  },
+  "mean_validation_macro_f1": {
+    "mean": 0.956448288045542,
+    "std": 0.008559212300418999
+  },
+  "policy": {
+    "threshold": 0.4,
+    "margin": 0,
+    "validation_macro_f1_with_abstention": 0.9607655502392344,
+    "method": "validation_grid_macro_f1_abstentions_count_as_errors",
+    "calibrated_probabilities": false
+  }
+}

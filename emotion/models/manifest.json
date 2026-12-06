@@ -1,0 +1,29 @@
+{
+  "format": "unspoken.emotion_model_manifest",
+  "schema_version": 1,
+  "selected": "nn_native",
+  "models": [
+    {
+      "id": "nn_engineered",
+      "representation": "engineered",
+      "file": "nn_engineered.json",
+      "checkpoint": "nn_engineered_seed55",
+      "model_id": "nn_engineered_seed55-e092c5589e44"
+    },
+    {
+      "id": "nn_native",
+      "representation": "native",
+      "file": "nn_native.json",
+      "checkpoint": "nn_native_seed22",
+      "model_id": "nn_native_seed22-e092c5589e44"
+    },
+    {
+      "id": "nn_combined",
+      "representation": "combined",
+      "file": "nn_combined.json",
+      "checkpoint": "nn_combined_seed11",
+      "model_id": "nn_combined_seed11-e092c5589e44"
+    }
+  ],
+  "note": "Single participant, posed cue-labeled expressions; not evidence of genuine emotion recognition."
+}

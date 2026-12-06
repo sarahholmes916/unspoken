@@ -1,0 +1,433 @@
+{
+  "selection": {
+    "architecture": "nn_native",
+    "checkpoint": "nn_native_seed22",
+    "seed": 22,
+    "best_epoch": 21,
+    "architecture_criterion": "highest mean validation macro F1 over five seeds; ties favor smaller input",
+    "checkpoint_criterion": "highest validation macro F1 within selected architecture; ties favor first seed",
+    "validation": {
+      "accuracy": 0.96,
+      "macro_precision": 0.9666666666666666,
+      "macro_recall": 0.96,
+      "macro_f1": 0.9607655502392344,
+      "per_class": {
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "Confused": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "Pleased": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "Surprised": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "Frustrated": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "support": 10
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ]
+      ],
+      "prediction_coverage": 1.0,
+      "abstention_rate": 0.0
+    },
+    "mean_validation_macro_f1": {
+      "mean": 0.956448288045542,
+      "std": 0.008559212300418999
+    },
+    "policy": {
+      "threshold": 0.4,
+      "margin": 0,
+      "validation_macro_f1_with_abstention": 0.9607655502392344,
+      "method": "validation_grid_macro_f1_abstentions_count_as_errors",
+      "calibrated_probabilities": false
+    }
+  },
+  "summary": {
+    "nn_engineered": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.808,
+          "std": 0.05403702434442518
+        },
+        "macro_precision": {
+          "mean": 0.8307349501203991,
+          "std": 0.05606828795418553
+        },
+        "macro_recall": {
+          "mean": 0.808,
+          "std": 0.054037024344425234
+        },
+        "macro_f1": {
+          "mean": 0.7999867778924041,
+          "std": 0.06190522581611978
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.8360000000000001,
+          "std": 0.05549774770204643
+        },
+        "macro_precision": {
+          "mean": 0.8688556063819222,
+          "std": 0.03215381314186361
+        },
+        "macro_recall": {
+          "mean": 0.8360000000000001,
+          "std": 0.05549774770204639
+        },
+        "macro_f1": {
+          "mean": 0.8354924943543265,
+          "std": 0.056221412650053176
+        }
+      }
+    },
+    "lr_engineered": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.76,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.7947368421052632,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.76,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.748532250165644,
+          "std": 0.0
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.72,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.7752380952380953,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.7200000000000001,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7117773561037317,
+          "std": 0.0
+        }
+      }
+    },
+    "nn_native": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.9559999999999998,
+          "std": 0.008944271909999166
+        },
+        "macro_precision": {
+          "mean": 0.963132867132867,
+          "std": 0.00559988077063946
+        },
+        "macro_recall": {
+          "mean": 0.9560000000000001,
+          "std": 0.008944271909999118
+        },
+        "macro_f1": {
+          "mean": 0.956448288045542,
+          "std": 0.008559212300418999
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.932,
+          "std": 0.033466401061363
+        },
+        "macro_precision": {
+          "mean": 0.9391950271950271,
+          "std": 0.026259406339532335
+        },
+        "macro_recall": {
+          "mean": 0.932,
+          "std": 0.03346640106136295
+        },
+        "macro_f1": {
+          "mean": 0.9321003788242986,
+          "std": 0.03307935105568616
+        }
+      }
+    },
+    "lr_native": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.96,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.9618181818181817,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.96,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.9599498746867168,
+          "std": 0.0
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.8319327731092437,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.7964453617704391,
+          "std": 0.0
+        }
+      }
+    },
+    "nn_combined": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.908,
+          "std": 0.09859006035092989
+        },
+        "macro_precision": {
+          "mean": 0.8964498834498833,
+          "std": 0.13819944054462593
+        },
+        "macro_recall": {
+          "mean": 0.908,
+          "std": 0.09859006035092992
+        },
+        "macro_f1": {
+          "mean": 0.8967868419401599,
+          "std": 0.12422911479415831
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.8799999999999999,
+          "std": 0.07874007874011808
+        },
+        "macro_precision": {
+          "mean": 0.8759696969696968,
+          "std": 0.10949355407437635
+        },
+        "macro_recall": {
+          "mean": 0.8800000000000001,
+          "std": 0.0787400787401181
+        },
+        "macro_f1": {
+          "mean": 0.8688405461068,
+          "std": 0.1009994016037142
+        }
+      }
+    },
+    "lr_combined": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.96,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.9618181818181817,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.96,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.9599498746867168,
+          "std": 0.0
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.82,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.8509803921568627,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.82,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.8153996101364523,
+          "std": 0.0
+        }
+      }
+    },
+    "rule_based": {
+      "validation": {
+        "accuracy": {
+          "mean": 0.26,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.4,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.26,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.3037593984962406,
+          "std": 0.0
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.2,
+          "std": 0.0
+        },
+        "macro_precision": {
+          "mean": 0.3666666666666667,
+          "std": 0.0
+        },
+        "macro_recall": {
+          "mean": 0.2,
+          "std": 0.0
+        },
+        "macro_f1": {
+          "mean": 0.2583333333333333,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "rule_based_coverage": {
+    "validation": {
+      "coverage": 0.26,
+      "abstentions": 37,
+      "answered": 13,
+      "accuracy_overall_abstain_as_error": 0.26,
+      "accuracy_when_answered": 1.0
+    },
+    "test": {
+      "coverage": 0.22,
+      "abstentions": 39,
+      "answered": 11,
+      "accuracy_overall_abstain_as_error": 0.2,
+      "accuracy_when_answered": 0.9090909090909091
+    }
+  },
+  "config": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "epochs": 100,
+    "patience": 10,
+    "metric": "validation macro F1",
+    "architecture_hidden": [
+      16,
+      8
+    ],
+    "dropout": 0.2,
+    "activation": "ReLU",
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "loss": "cross_entropy",
+    "device": "cuda",
+    "device_info": {
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "cuda_build": "13.0",
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "vram_total_gb": 31.84,
+      "vram_free_gb": 30.27,
+      "compute_capability": "12.0",
+      "cudnn": 92400
+    },
+    "torch": "2.14.1+cu130",
+    "numpy": "2.5.5",
+    "std_ddof": 1
+  },
+  "limitations": [
+    "Single participant, posed cues; not genuine emotion recognition.",
+    "Five seeds reuse the same 50 held-out trials; seed SD is optimization variation, not participant uncertainty.",
+    "Combined features contain deterministic redundancy; larger input layer can overfit 200 training trials.",
+    "Camera angle is confounded with block/time; retrospective camera reproduction is approximate.",
+    "Rule latency excludes detector cost; learned latency excludes temporal extraction.",
+    "Logistic lbfgs is effectively deterministic; repeated seeds may give zero SD."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "note": "Post-hoc; windows exist only for trials with a recorded expression event; no selection used this.",
+  "results": {
+    "nn_engineered": {
+      "checkpoint": "nn_engineered_seed55",
+      "validation": {
+        "trials_in_partition": 50,
+        "trials_with_live_style_window": 8,
+        "accuracy_on_windowed_trials": 1.0,
+        "accuracy_all_trials_missing_as_error": 0.16,
+        "classes_present": [
+          2,
+          3,
+          4
+        ]
+      },
+      "test": {
+        "trials_in_partition": 50,
+        "trials_with_live_style_window": 10,
+        "accuracy_on_windowed_trials": 0.9,
+        "accuracy_all_trials_missing_as_error": 0.18,
+        "classes_present": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "nn_native": {
+      "checkpoint": "nn_native_seed22",
+      "validation": {
+        "trials_in_partition": 50,
+        "trials_with_live_style_window": 8,
+        "accuracy_on_windowed_trials": 1.0,
+        "accuracy_all_trials_missing_as_error": 0.16,
+        "classes_present": [
+          2,
+          3,
+          4
+        ]
+      },
+      "test": {
+        "trials_in_partition": 50,
+        "trials_with_live_style_window": 10,
+        "accuracy_on_windowed_trials": 1.0,
+        "accuracy_all_trials_missing_as_error": 0.2,
+        "classes_present": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "nn_combined": {
+      "checkpoint": "nn_combined_seed11",
+      "validation": {
+        "trials_in_partition": 50,
+        "trials_with_live_style_window": 8,
+        "accuracy_on_windowed_trials": 1.0,
+        "accuracy_all_trials_missing_as_error": 0.16,
+        "classes_present": [
+          2,
+          3,
+          4
+        ]
+      },
+      "test": {
+        "trials_in_partition": 50,
+        "trials_with_live_style_window": 10,
+        "accuracy_on_windowed_trials": 0.9,
+        "accuracy_all_trials_missing_as_error": 0.18,
+        "classes_present": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "measured_at": "2026-12-06T13:36:28.968Z",
+  "source": "Synthetic numeric facial frames; actual local JS feature extraction and trained-model execution. No webcam or human confirmation measurements.",
+  "temporal_evidence_minimum_ms": 1700,
+  "ui_poll_interval_ms": 150,
+  "classifiers": [
+    {
+      "id": "nn_engineered",
+      "n": 100,
+      "feature_extraction": {
+        "mean_ms": 0.17161400000000065,
+        "p95_ms": 0.2441999999999993
+      },
+      "nn_computation": {
+        "mean_ms": 0.01015599999999985,
+        "p95_ms": 0.0251000000000019
+      },
+      "total_compute": {
+        "mean_ms": 0.1817700000000005,
+        "p95_ms": 0.2651000000000039
+      }
+    },
+    {
+      "id": "nn_native",
+      "n": 100,
+      "feature_extraction": {
+        "mean_ms": 0.685956999999998,
+        "p95_ms": 1.170500000000004
+      },
+      "nn_computation": {
+        "mean_ms": 0.03671100000000095,
+        "p95_ms": 0.07220000000000937
+      },
+      "total_compute": {
+        "mean_ms": 0.7226679999999991,
+        "p95_ms": 1.2042000000000002
+      }
+    },
+    {
+      "id": "nn_combined",
+      "n": 100,
+      "feature_extraction": {
+        "mean_ms": 0.5479659999999998,
+        "p95_ms": 0.6007000000000176
+      },
+      "nn_computation": {
+        "mean_ms": 0.0374950000000004,
+        "p95_ms": 0.04009999999999536
+      },
+      "total_compute": {
+        "mean_ms": 0.5854610000000002,
+        "p95_ms": 0.6382000000000119
+      }
+    }
+  ],
+  "openface_health": {
+    "ready": true,
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "weights_loads": 1,
+    "emotions": [
+      "Neutral",
+      "Happy",
+      "Sad",
+      "Surprise",
+      "Fear",
+      "Disgust",
+      "Anger",
+      "Contempt"
+    ],
+    "action_units": [
+      "AU1 - Inner Brow Raiser",
+      "AU2 - Outer Brow Raiser",
+      "AU4 - Brow Lowerer",
+      "AU6 - Cheek Raiser",
+      "AU9 - Nose Wrinkler",
+      "AU12 - Lip Corner Puller",
+      "AU25 - Lips Part",
+      "AU26 - Jaw Drop"
+    ],
+    "note": "AU values are raw model outputs; emotion vocabulary is the AffectNet-8 set, not Unspoken classes.",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "vram_total_gb": 31.8
+  },
+  "openface_inference_ms": null,
+  "ollama": {
+    "model": "gpt-oss:20b",
+    "thinking_level": "high",
+    "prompt": "Reply with only OK.",
+    "source": "Actual local Ollama HTTP generation, no facial input",
+    "request_to_completion_ms": 352.1787,
+    "request_to_first_token_ms": 247.33429999999998,
+    "request_to_first_answer_ms": 347.5786,
+    "available_interruption_window_ms": 104.84440000000001,
+    "thinking_chunks": 22,
+    "answer_chunks": 1
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "note": "Guided calibration recordings only; emotion trials were not used. Margin = min(0.01, 0.1 x personalized threshold).",
+  "result": {
+    "angle1": {
+      "frowning": {
+        "threshold": 0.01,
+        "old_fixed_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 85,
+            "false": 0,
+            "null": 274
+          },
+          "negative": {
+            "true": 0,
+            "false": 0,
+            "null": 1319
+          },
+          "sensitivity_determinate": 1,
+          "specificity_determinate": 0,
+          "indeterminate_fraction": 0.9493444576877235
+        },
+        "expression_specific_margin": {
+          "margin": 0.001,
+          "positive": {
+            "true": 203,
+            "false": 101,
+            "null": 55
+          },
+          "negative": {
+            "true": 0,
+            "false": 1319,
+            "null": 0
+          },
+          "sensitivity_determinate": 0.6677631578947368,
+          "specificity_determinate": 1,
+          "indeterminate_fraction": 0.032777115613825986
+        }
+      },
+      "lip_pressing": {
+        "threshold": 0.03,
+        "old_fixed_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 282,
+            "false": 2,
+            "null": 76
+          },
+          "negative": {
+            "true": 18,
+            "false": 1203,
+            "null": 97
+          },
+          "sensitivity_determinate": 0.9929577464788732,
+          "specificity_determinate": 0.9852579852579852,
+          "indeterminate_fraction": 0.1030989272943981
+        },
+        "expression_specific_margin": {
+          "margin": 0.003,
+          "positive": {
+            "true": 321,
+            "false": 29,
+            "null": 10
+          },
+          "negative": {
+            "true": 36,
+            "false": 1271,
+            "null": 11
+          },
+          "sensitivity_determinate": 0.9171428571428571,
+          "specificity_determinate": 0.9724560061208876,
+          "indeterminate_fraction": 0.012514898688915376
+        }
+      },
+      "eye_widening": {
+        "threshold": 0.03,
+        "old_fixed_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 344,
+            "false": 0,
+            "null": 16
+          },
+          "negative": {
+            "true": 0,
+            "false": 1318,
+            "null": 0
+          },
+          "sensitivity_determinate": 1,
+          "specificity_determinate": 1,
+          "indeterminate_fraction": 0.009535160905840286
+        },
+        "expression_specific_margin": {
+          "margin": 0.003,
+          "positive": {
+            "true": 355,
+            "false": 0,
+            "null": 5
+          },
+          "negative": {
+            "true": 0,
+            "false": 1318,
+            "null": 0
+          },
+          "sensitivity_determinate": 1,
+          "specificity_determinate": 1,
+          "indeterminate_fraction": 0.0029797377830750892
+        }
+      }
+    },
+    "angle2": {
+      "frowning": {
+        "threshold": 0.01,
+        "old_fixed_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 466,
+            "false": 0,
+            "null": 254
+          },
+          "negative": {
+            "true": 0,
+            "false": 0,
+            "null": 2638
+          },
+          "sensitivity_determinate": 1,
+          "specificity_determinate": 0,
+          "indeterminate_fraction": 0.8612269207861822
+        },
+        "expression_specific_margin": {
+          "margin": 0.001,
+          "positive": {
+            "true": 546,
+            "false": 153,
+            "null": 21
+          },
+          "negative": {
+            "true": 0,
+            "false": 2638,
+            "null": 0
+          },
+          "sensitivity_determinate": 0.7811158798283262,
+          "specificity_determinate": 1,
+          "indeterminate_fraction": 0.006253722453841573
+        }
+      },
+      "lip_pressing": {
+        "threshold": 0.16,
+        "old_fixed_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 400,
+            "false": 232,
+            "null": 88
+          },
+          "negative": {
+            "true": 9,
+            "false": 2625,
+            "null": 4
+          },
+          "sensitivity_determinate": 0.6329113924050633,
+          "specificity_determinate": 0.9965831435079726,
+          "indeterminate_fraction": 0.0273972602739726
+        },
+        "expression_specific_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 400,
+            "false": 232,
+            "null": 88
+          },
+          "negative": {
+            "true": 9,
+            "false": 2625,
+            "null": 4
+          },
+          "sensitivity_determinate": 0.6329113924050633,
+          "specificity_determinate": 0.9965831435079726,
+          "indeterminate_fraction": 0.0273972602739726
+        }
+      },
+      "eye_widening": {
+        "threshold": 0.09,
+        "old_fixed_margin": {
+          "margin": 0.01,
+          "positive": {
+            "true": 703,
+            "false": 13,
+            "null": 4
+          },
+          "negative": {
+            "true": 36,
+            "false": 2547,
+            "null": 55
+          },
+          "sensitivity_determinate": 0.9818435754189944,
+          "specificity_determinate": 0.9860627177700348,
+          "indeterminate_fraction": 0.01756998213222156
+        },
+        "expression_specific_margin": {
+          "margin": 0.009,
+          "positive": {
+            "true": 704,
+            "false": 13,
+            "null": 3
+          },
+          "negative": {
+            "true": 38,
+            "false": 2548,
+            "null": 52
+          },
+          "sensitivity_determinate": 0.9818688981868898,
+          "specificity_determinate": 0.9853054911059551,
+          "indeterminate_fraction": 0.016378796902918404
+        }
+      }
+    }
+  }
+}

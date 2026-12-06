@@ -1,0 +1,76 @@
+{
+  "enriched.json": {
+    "accepted_frames_by_expression": {
+      "frowning": {
+        "None": 84999,
+        "True": 4962
+      },
+      "lip_pressing": {
+        "False": 83466,
+        "None": 1465,
+        "True": 5030
+      },
+      "eye_widening": {
+        "False": 85636,
+        "None": 2155,
+        "True": 2170
+      }
+    },
+    "all_frames": {
+      "frowning": {
+        "None": 87532,
+        "True": 5170
+      },
+      "lip_pressing": {
+        "False": 85641,
+        "None": 1853,
+        "True": 5208
+      },
+      "eye_widening": {
+        "False": 88377,
+        "None": 2155,
+        "True": 2170
+      }
+    },
+    "null_outside_margin": {},
+    "n_accepted_frames": 89961
+  },
+  "enriched-margin-v2.json": {
+    "accepted_frames_by_expression": {
+      "frowning": {
+        "False": 75627,
+        "None": 2934,
+        "True": 11400
+      },
+      "lip_pressing": {
+        "False": 84366,
+        "None": 487,
+        "True": 5108
+      },
+      "eye_widening": {
+        "False": 86560,
+        "None": 1076,
+        "True": 2325
+      }
+    },
+    "all_frames": {
+      "frowning": {
+        "False": 77864,
+        "None": 3006,
+        "True": 11832
+      },
+      "lip_pressing": {
+        "False": 86823,
+        "None": 561,
+        "True": 5318
+      },
+      "eye_widening": {
+        "False": 89301,
+        "None": 1076,
+        "True": 2325
+      }
+    },
+    "null_outside_margin": {},
+    "n_accepted_frames": 89961
+  }
+}

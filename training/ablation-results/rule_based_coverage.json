@@ -1,0 +1,16 @@
+{
+  "validation": {
+    "coverage": 0.26,
+    "abstentions": 37,
+    "answered": 13,
+    "accuracy_overall_abstain_as_error": 0.26,
+    "accuracy_when_answered": 1.0
+  },
+  "test": {
+    "coverage": 0.22,
+    "abstentions": 39,
+    "answered": 11,
+    "accuracy_overall_abstain_as_error": 0.2,
+    "accuracy_when_answered": 0.9090909090909091
+  }
+}
