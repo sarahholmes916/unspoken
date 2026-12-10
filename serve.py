@@ -13,7 +13,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/':
             self.send_response(302)
-            self.send_header('Location', '/Unspoken_Calibration_Experiment.html')
+            self.send_header('Location', '/unwritten.html')
             self.end_headers()
             return
         super().do_GET()
@@ -25,7 +25,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     handler = partial(Handler, directory=str(Path(__file__).resolve().parent))
     server = ThreadingHTTPServer(('127.0.0.1', args.port), handler)
-    print(f'Unspoken: http://localhost:{args.port}/Unspoken_Calibration_Experiment.html', flush=True)
+    print(f'unwritten.: http://localhost:{args.port}/unwritten.html  (experiments: /Unspoken_Calibration_Experiment.html)', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

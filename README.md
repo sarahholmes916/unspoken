@@ -1,4 +1,6 @@
-# Unspoken — Facial Feedback Prototype
+# Unwritten — Facial Feedback Prototype
+
+**Main app:** run `python serve.py` and open `http://localhost:8000/` (redirects to `unwritten.html`, the split-screen Human × AI interface; add `#presentation` to the URL to start in presentation mode, or `#calibration` / `#training` / `#settings` for the other views). The original experiment page remains at `/Unspoken_Calibration_Experiment.html`.
 
 **New: LLM Interaction tab.** See [LLM_SETUP.md](LLM_SETUP.md) for local Ollama setup, Windows launch commands, all three facial-feedback modes, exports, and tests. Run `python serve.py` and open `http://localhost:8000/Unspoken_Calibration_Experiment.html`. The original experiments below remain available in the calibration tab.
 
