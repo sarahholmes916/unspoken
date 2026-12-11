@@ -226,7 +226,8 @@ alongside all 52 native blendshapes.
 
 **Temporal features.** For each channel the pipeline computes the hold-window
 mean, maximum and standard deviation, the change from the neutral baseline,
-the time above the personalized threshold, and the peak smoothed onset
+the time above the neutral mean + 3 × max(neutral SD, 0.01), and the peak
+smoothed onset
 velocity (100 ms causal moving average). In training these use the 2–4 s hold
 of each 5 s trial. Live, the classifier waits for 1.7 s of history after an
 event onset and uses frames from onset −1 s to onset +2 s, never future
@@ -251,8 +252,8 @@ be reverted. See [ADR 001](docs/adr/001-adaptive-emotion-calibration.md).
 **Interaction timing.** The controller tracks every turn's lifecycle. A
 confirmed reaction during streaming aborts the HTTP request and starts a fresh
 request with the conversation history and a reference to the partial answer.
-A late confirmation turns into a post-response revision instead. Only one
-adaptation per question is allowed. See
+A late confirmation turns into a post-response revision instead. Later,
+distinct reactions in the same turn can be confirmed again. See
 [ADR 004](docs/adr/004-controller-timing.md) for timing definitions and
 measurements.
 
@@ -261,7 +262,7 @@ measurements.
 ### Dataset
 
 - **One participant**, 300 accepted posed trials of about 5 s each (60 per
-  class, 89,961 accepted frames). Trials were cued as Neutral, Confused,
+  class, 89,961 numerical measurement samples). Trials were cued as Neutral, Confused,
   Pleased, Surprised or Frustrated.
 - Six blocks of 50 trials, balanced at 10 per class per block. Blocks 1–3 were
   recorded at camera angle 1 and blocks 4–6 at angle 2, each with its own
@@ -329,8 +330,10 @@ None of the automated
 tests use a physical webcam, real MediaPipe inference or OpenFace accuracy.
 Those require manual checks.
 
-**Reproducing the ablation.** This needs the private dataset, which is not in
-the repository.
+**Reproducing the ablation.** This needs the participant dataset, which is
+excluded from the repository for privacy and is not distributed with it. The
+committed results, metrics, checkpoints and figures in `training/` are the
+recorded outputs of these commands.
 
 ```powershell
 python -m pip install -r training/requirements.txt
@@ -426,5 +429,4 @@ replaced with your own.
 
 ## Demo video and final report
 
-- **Demo video:** *link to be added*
-- **Final report:** *link to be added*
+The demo video and final report are submitted separately through Gradescope.
