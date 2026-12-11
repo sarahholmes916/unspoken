@@ -1,0 +1,1 @@
+time_seconds,segment,trial,seconds_into_segment,raw_score,smoothed_score,threshold,smoothing_window,baseline_trigger,iteration_trigger,calibrated_trigger,calibrated_threshold,source

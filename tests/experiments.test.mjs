@@ -76,7 +76,9 @@ test('original eyebrow experiment is intact: export columns match pilot CSV and 
   const smoothing = /rolling\.(push|shift)[^;]*;/g;
   assert.deepEqual(current.match(smoothing), original.match(smoothing));
   // Columns of a real exported pilot CSV must still be produced by the export code.
-  const csvHeader = readFileSync(new URL('../../webcam_facial_feedback (4).csv', dir), 'utf8').split(/\r?\n/)[0].split(',');
+  // Fixture holds only the header row of that pilot export (no participant data).
+  const csvHeader = readFileSync(new URL('./fixtures/pilot-csv-header.csv', dir), 'utf8').split(/\r?\n/)[0].split(',');
+  assert.equal(csvHeader.length, 13);
   for (const h of csvHeader) assert.ok(current.includes(h), `export column ${h} missing`);
   // Default fixed threshold (0.15, as in the pilot data) is the only intended behavioral change.
   assert.ok(current.includes('default 0.15'));
